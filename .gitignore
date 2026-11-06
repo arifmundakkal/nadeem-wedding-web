@@ -1,0 +1,8 @@
+.qa/
+*.mp4
+*.log
+node_modules/
+.env
+.env.*
+!.env.example
+.reference-frames/
