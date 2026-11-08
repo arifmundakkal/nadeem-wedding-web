@@ -1,4 +1,4 @@
-﻿# Nadeem & Shamna Sharin — wedding invitation
+﻿# Nadeem & Shamna Sherin — wedding invitation
 
 This is the existing buildless HTML/CSS/JavaScript project. No framework, dependency installation, paid API or backend is needed.
 
@@ -8,7 +8,7 @@ In VS Code, right-click `index.html` and choose **Open with Live Server**. Insta
 
 ## Authoritative wedding details
 
-- Nadeem and Shamna Sharin
+- Nadeem and Shamna Sherin
 - Thursday, 26 November 2026
 - 10:30 AM – 2:00 PM IST (`Asia/Kolkata`, UTC+05:30)
 - Langottu House, Mundakkal

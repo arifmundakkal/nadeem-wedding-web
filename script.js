@@ -6,7 +6,7 @@
     start: '2026-11-26T10:30:00+05:30',
     end: '2026-11-26T14:00:00+05:30',
     timezone: 'Asia/Kolkata',
-    title: 'Nadeem & Shamna Sharin — Wedding Reception',
+    title: 'Nadeem & Shamna Sherin — Wedding Reception',
     venue: 'Langottu House, Mundakkal',
     coordinates: '11.206844,75.990155',
     description: 'Thursday, 26 November 2026, 10:30 AM – 2:00 PM IST. We joyfully invite you to celebrate with us at Langottu House, Mundakkal.'
@@ -220,7 +220,7 @@
     const lines = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//Nadeem and Shamna Sharin//Wedding Invitation//EN',
+      'PRODID:-//Nadeem and Shamna Sherin//Wedding Invitation//EN',
       'CALSCALE:GREGORIAN',
       'METHOD:PUBLISH',
       'BEGIN:VEVENT',
