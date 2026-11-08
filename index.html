@@ -1,9 +1,13 @@
 ﻿<!DOCTYPE html>
-<html lang="en" data-theme="system">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Nadeem &amp; Shamna Sharin | Wedding Invitation</title>
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="description" content="With the blessings of Allah, join Nadeem and Shamna Sharin for their wedding reception on Thursday, 26 November 2026, 10:30 AM – 2:00 PM IST at Langottu House, Mundakkal." />
     <meta property="og:title" content="Nadeem &amp; Shamna Sharin | Wedding Invitation" />
     <meta property="og:description" content="Thursday, 26 November 2026 · 10:30 AM – 2:00 PM IST · Langottu House, Mundakkal. Your presence and prayers would mean so much to us." />
@@ -11,17 +15,26 @@
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Nadeem &amp; Shamna Sharin | Wedding Invitation" />
     <meta name="twitter:description" content="Thursday, 26 November 2026 · 10:30 AM – 2:00 PM IST · Langottu House, Mundakkal." />
-    <meta name="theme-color" content="#f7f8fa" />
+    <meta name="theme-color" content="#111e2e" />
     <script>
       try {
         const theme = localStorage.getItem('wedding-theme');
-        if (['light', 'dark', 'system'].includes(theme)) document.documentElement.dataset.theme = theme;
-      } catch { /* Use the device theme when storage is unavailable. */ }
+        document.documentElement.dataset.theme = ['light', 'dark', 'system'].includes(theme) ? theme : 'dark';
+        const selected = document.documentElement.dataset.theme;
+        const dark = selected === 'dark' || (selected === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#111e2e' : '#f7f8fa');
+      } catch { /* The markup keeps dark mode when storage is unavailable. */ }
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;display=swap" rel="stylesheet" /></noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Arabic:wght@100..800&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;display=swap" rel="stylesheet" />
+      <link href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Arabic:wght@100..800&amp;display=swap" rel="stylesheet" />
+      <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+    </noscript>
     <link rel="stylesheet" href="styles.css" />
     <script src="script.js" defer></script>
     <script type="application/ld+json">
@@ -43,6 +56,13 @@
     </script>
   </head>
   <body>
+    <div class="page-background" aria-hidden="true">
+      <span class="background-glow"></span>
+      <span class="background-glow"></span>
+      <span class="ambient-orb"></span>
+      <span class="ambient-orb ambient-orb--middle"></span>
+      <span class="ambient-orb ambient-orb--lower"></span>
+    </div>
     <a class="skip-link" href="#invitation">Skip to invitation</a>
     <!-- All ornaments and interface icons are original, code-drawn shapes. -->
     <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -59,8 +79,8 @@
     <header class="site-header">
       <nav class="site-nav" aria-label="Main navigation">
         <a class="brand" href="#invitation" aria-label="Nadeem and Shamna Sharin, invitation">N<span>&amp;</span>S<span class="brand-caption">THE WEDDING</span></a>
-        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks">
-          <span>Menu</span><span class="menu-lines" aria-hidden="true"></span>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">
+          <span class="menu-lines" aria-hidden="true"></span>
         </button>
         <div class="nav-links" id="navLinks">
           <a href="#invitation">Invitation</a>
@@ -68,23 +88,30 @@
           <a href="#venue">Venue</a>
           <a href="#blessings">Blessings</a>
         </div>
+        <div class="theme-switcher" id="themeSwitcher">
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Color theme: dark. Choose theme" aria-expanded="false" aria-controls="themeOptions" title="Color theme: dark">
+            <svg class="icon" aria-hidden="true"><use id="themeToggleIcon" href="#icon-moon" /></svg>
+          </button>
+          <div class="theme-options" id="themeOptions" role="group" aria-label="Choose color theme" inert>
+            <button type="button" data-theme-option="light" aria-label="Light theme" aria-pressed="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#icon-sun" /></svg><span>Light</span></button>
+            <button type="button" data-theme-option="dark" aria-label="Dark theme" aria-pressed="true" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#icon-moon" /></svg><span>Dark</span></button>
+            <button type="button" data-theme-option="system" aria-label="Use device theme" aria-pressed="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#icon-system" /></svg><span>Device</span></button>
+          </div>
+        </div>
       </nav>
     </header>
 
-    <div class="theme-switcher" role="group" aria-label="Color theme">
-      <button type="button" data-theme-option="light" aria-label="Light theme" aria-pressed="false" title="Light theme"><svg class="icon" aria-hidden="true"><use href="#icon-sun" /></svg></button>
-      <button type="button" data-theme-option="dark" aria-label="Dark theme" aria-pressed="false" title="Dark theme"><svg class="icon" aria-hidden="true"><use href="#icon-moon" /></svg></button>
-      <button type="button" data-theme-option="system" aria-label="Use device theme" aria-pressed="true" title="Use device theme"><svg class="icon" aria-hidden="true"><use href="#icon-system" /></svg></button>
-    </div>
-
     <main class="invitation" id="invitation" tabindex="-1">
-      <section class="welcome" aria-labelledby="coupleNames">
+      <section class="welcome page-scene" aria-labelledby="coupleNames">
         <p class="bismillah entrance" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
         <p class="sr-only">In the name of Allah, the Most Gracious, the Most Merciful.</p>
         <p class="eyebrow entrance">With the blessings of Allah</p>
-        <h1 class="couple-names" id="coupleNames">
+        <h1 class="couple-names" id="coupleNames" aria-label="Nadeem weds Shamna Sharin">
           <span class="groom entrance">Nadeem</span>
-          <span class="heart-stage entrance" aria-hidden="true"><span class="heart"></span><span class="heart-shadow"></span></span>
+          <span class="heart-stage entrance">
+            <button class="welcome-heart-button" id="welcomeHeart" type="button" aria-label="Send floating hearts"><span class="heart" aria-hidden="true"></span><span class="heart-shadow" aria-hidden="true"></span></button>
+            <span class="heart-bubbles" id="heartBubbles" aria-hidden="true"></span>
+          </span>
           <span class="sr-only">weds</span>
           <span class="bride entrance">Shamna Sharin</span>
         </h1>
@@ -96,7 +123,7 @@
         <a class="scroll-cue" href="#save-the-date" aria-label="Scroll to save the date"><span></span></a>
       </section>
 
-      <section class="date-section" id="save-the-date" aria-labelledby="dateHeading">
+      <section class="date-section page-scene" id="save-the-date" aria-labelledby="dateHeading">
         <div class="fine-rule" aria-hidden="true"></div>
         <h2 class="script-heading" id="dateHeading" data-reveal>Save the Date</h2>
         <div class="date-display" data-reveal>
@@ -133,28 +160,106 @@
         <p class="small-note calendar-note">Choose a calendar, review the event, then save it with notifications enabled.</p>
       </section>
 
-      <section class="venue-section" id="venue" aria-labelledby="venueHeading">
-        <div class="venue-row" data-reveal>
-          <div class="venue-label"><svg class="icon" aria-hidden="true"><use href="#icon-pin" /></svg><h2 id="venueHeading">Langottu House<span>Mundakkal</span></h2></div>
-          <a class="pill-button" href="https://www.google.com/maps/dir/?api=1&amp;destination=Langottu+House+Mundakkal" target="_blank" rel="noopener noreferrer">Get Directions<svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg></a>
-        </div>
-        <div class="map-container" data-reveal>
-          <div class="map-placeholder" id="mapPlaceholder">
-            <span class="map-grid" aria-hidden="true"></span>
-            <span class="map-ring" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#icon-pin" /></svg></span>
-            <p>We look forward to welcoming you.</p>
-            <button class="pill-button" id="loadMap" type="button" aria-controls="venueMap">View Google Map<svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg></button>
+      <div class="calendar-venue-group">
+      <section class="wedding-calendar-section page-scene" id="wedding-calendar" aria-labelledby="weddingCalendarHeading">
+        <div class="wedding-calendar-card" data-reveal>
+          <p class="wedding-calendar-kicker">A day to cherish</p>
+          <h2 id="weddingCalendarHeading">November <span>2026</span></h2>
+          <table class="wedding-calendar-month">
+            <caption class="sr-only">November 2026. Wedding reception on Thursday, 26 November.</caption>
+            <thead><tr>
+              <th scope="col"><abbr title="Sunday">Sun</abbr></th>
+              <th scope="col"><abbr title="Monday">Mon</abbr></th>
+              <th scope="col"><abbr title="Tuesday">Tue</abbr></th>
+              <th scope="col"><abbr title="Wednesday">Wed</abbr></th>
+              <th scope="col"><abbr title="Thursday">Thu</abbr></th>
+              <th scope="col"><abbr title="Friday">Fri</abbr></th>
+              <th scope="col"><abbr title="Saturday">Sat</abbr></th>
+            </tr></thead>
+            <tbody>
+              <tr>
+                <td><time class="wedding-calendar-day" datetime="2026-11-01">1</time></td>
+                <td><time class="wedding-calendar-day" datetime="2026-11-02">2</time></td>
+                <td><time class="wedding-calendar-day" datetime="2026-11-03">3</time></td>
+                <td><time class="wedding-calendar-day" datetime="2026-11-04">4</time></td>
+                <td><time class="wedding-calendar-day" datetime="2026-11-05">5</time></td>
+                <td><time class="wedding-calendar-day" datetime="2026-11-06">6</time></td>
+                <td><time class="wedding-calendar-day" datetime="2026-11-07">7</time></td>
+              </tr>
+              <tr>
+                <td><time class="wedding-calendar-day" datetime="2026-11-08">8</time></td>
+                <td><time class="wedding-calendar-day" datetime="2026-11-09">9</time></td>
+                <td><time class="wedding-calendar-day" datetime="2026-11-10">10</time></td>
+                <td><time class="wedding-calendar-day" datetime="2026-11-11">11</time></td>
+                <td><time class="wedding-calendar-day" datetime="2026-11-12">12</time></td>
+                <td><time class="wedding-calendar-day" datetime="2026-11-13">13</time></td>
+                <td><time class="wedding-calendar-day" datetime="2026-11-14">14</time></td>
+              </tr>
+              <tr>
+                <td><time class="wedding-calendar-day" datetime="2026-11-15">15</time></td>
+                <td><time class="wedding-calendar-day" datetime="2026-11-16">16</time></td>
+                <td><time class="wedding-calendar-day" datetime="2026-11-17">17</time></td>
+                <td><time class="wedding-calendar-day" datetime="2026-11-18">18</time></td>
+                <td><time class="wedding-calendar-day" datetime="2026-11-19">19</time></td>
+                <td><time class="wedding-calendar-day" datetime="2026-11-20">20</time></td>
+                <td><time class="wedding-calendar-day" datetime="2026-11-21">21</time></td>
+              </tr>
+              <tr>
+                <td><time class="wedding-calendar-day" datetime="2026-11-22">22</time></td>
+                <td><time class="wedding-calendar-day" datetime="2026-11-23">23</time></td>
+                <td><time class="wedding-calendar-day" datetime="2026-11-24">24</time></td>
+                <td><time class="wedding-calendar-day" datetime="2026-11-25">25</time></td>
+                <td><time class="wedding-calendar-day is-wedding" datetime="2026-11-26" aria-label="Thursday, 26 November 2026. Our wedding reception.">26<span class="wedding-calendar-heart" aria-hidden="true"><span class="calendar-heart-breathe"><span class="heart"></span></span></span></time></td>
+                <td><time class="wedding-calendar-day" datetime="2026-11-27">27</time></td>
+                <td><time class="wedding-calendar-day" datetime="2026-11-28">28</time></td>
+              </tr>
+              <tr>
+                <td><time class="wedding-calendar-day" datetime="2026-11-29">29</time></td>
+                <td><time class="wedding-calendar-day" datetime="2026-11-30">30</time></td>
+                <td></td><td></td><td></td><td></td><td></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="wedding-calendar-legend" aria-hidden="true">
+            <span><i class="calendar-key-today"></i>Today</span>
+            <span><i class="calendar-key-ahead"></i>Days ahead</span>
+            <span><i class="calendar-key-wedding"></i>Our day</span>
           </div>
-          <iframe id="venueMap" title="Google Maps search for Langottu House, Mundakkal" referrerpolicy="no-referrer-when-downgrade" loading="lazy" allowfullscreen hidden></iframe>
+          <div class="wedding-calendar-journey">
+            <p id="weddingCalendarStatus" role="status">A day to look forward to.</p>
+            <div class="wedding-calendar-progress" id="weddingCalendarProgressTrack" hidden>
+              <progress id="weddingCalendarProgress" max="25" value="0" aria-label="Approach to our wedding day" aria-describedby="weddingCalendarRange" hidden></progress>
+              <span class="wedding-calendar-progress-fill" aria-hidden="true"></span>
+              <span class="wedding-calendar-progress-dot" aria-hidden="true"></span>
+            </div>
+            <p id="weddingCalendarRange">1–26 November 2026 · India time</p>
+          </div>
+          <noscript><p class="wedding-calendar-nojs">Enable JavaScript for today’s highlights and days remaining.</p></noscript>
         </div>
-        <p class="sr-only" id="mapStatus" role="status"></p>
-        <p class="small-note">The map searches for the venue by name.</p>
       </section>
 
-      <section class="blessings-section" id="blessings" aria-labelledby="blessingHeading">
+      <section class="venue-section page-scene" id="venue" aria-labelledby="venueHeading">
+        <div class="venue-row" data-reveal>
+          <div class="venue-label"><svg class="icon" aria-hidden="true"><use href="#icon-pin" /></svg><h2 id="venueHeading">Langottu House<span>Mundakkal</span></h2></div>
+          <a class="pill-button" href="https://www.google.com/maps/dir/?api=1&amp;destination=11.206844%2C75.990155" target="_blank" rel="noopener noreferrer">Get Directions<svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg></a>
+        </div>
+        <div class="map-container" data-reveal>
+          <iframe id="venueMap" src="https://www.google.com/maps?q=11.206844%2C75.990155&amp;z=17&amp;output=embed" title="Google Maps location of Langottu House, Mundakkal" aria-describedby="mapHelp" referrerpolicy="no-referrer-when-downgrade" loading="lazy" allowfullscreen></iframe>
+          <div class="map-content">
+            <span class="map-ring" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#icon-pin" /></svg></span>
+            <p>We look forward to welcoming you.</p>
+            <a class="pill-button" id="viewMap" href="https://www.google.com/maps/search/?api=1&amp;query=11.206844%2C75.990155" target="_blank" rel="noopener noreferrer">View Google Map<svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg></a>
+          </div>
+        </div>
+        <p class="small-note" id="mapHelp">If the map is unavailable, use View Google Map or Get Directions.</p>
+      </section>
+
+      </div>
+
+      <section class="blessings-section page-scene" id="blessings" aria-labelledby="blessingHeading">
         <div class="fine-rule short" aria-hidden="true"></div>
         <h2 class="eyebrow" id="blessingHeading" data-reveal>Keep us in your prayers</h2>
-        <p class="arabic-dua" lang="ar" dir="rtl" data-reveal>بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
+        <p class="arabic-dua" lang="ar" dir="rtl" data-reveal><span class="arabic-dua-line">بَارَكَ اللَّهُ لَكُمَا</span> <span class="arabic-dua-line">وَبَارَكَ عَلَيْكُمَا</span> <span class="arabic-dua-line">وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</span></p>
         <p class="dua-translation" data-reveal>“May Allah bless both of you, shower His blessings upon you,<br class="desktop-break" /> and bring you together in goodness.”</p>
       </section>
     </main>
