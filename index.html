@@ -46,6 +46,7 @@
     </noscript>
     <link rel="stylesheet" href="styles.css" />
     <script src="script.js" defer></script>
+    <script src="music.js" defer></script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     </script>
@@ -87,6 +88,7 @@
       <symbol id="icon-bell" viewBox="0 0 24 24"><path d="M5 16v-5a7 7 0 0 1 14 0v5l2 2H3Zm5 5h4" /></symbol>
       <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M7 2v6m10-6v6M3 11h18m-14 4h2m3 0h2" /></symbol>
       <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+      <symbol id="icon-music" viewBox="0 0 24 24"><path d="M9 18V6l11-3v12M9 9l11-3" /><ellipse cx="6" cy="18" rx="3" ry="2.5" /><ellipse cx="17" cy="15" rx="3" ry="2.5" /></symbol>
     </svg>
 
     <header class="site-header">
@@ -101,6 +103,10 @@
           <a href="#venue">Venue</a>
           <a href="#blessings">Blessings</a>
         </div>
+        <button class="music-toggle" id="musicToggle" type="button" aria-label="Play background music" aria-pressed="false" aria-controls="backgroundMusic" title="Play background music" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#icon-music" /></svg>
+          <span class="music-indicator" aria-hidden="true"></span>
+        </button>
         <div class="theme-switcher" id="themeSwitcher">
           <button class="theme-toggle" id="themeToggle" type="button" aria-label="Color theme: dark. Choose theme" aria-expanded="false" aria-controls="themeOptions" title="Color theme: dark">
             <svg class="icon" aria-hidden="true"><use id="themeToggleIcon" href="#icon-moon" /></svg>
@@ -113,6 +119,8 @@
         </div>
       </nav>
     </header>
+
+    <audio id="backgroundMusic" src="./Nazar%20Lagi%20%E2%80%93%20Best%20Part%20(10%20Minutes%20Loop)%20Extended%20Version.mp3" preload="metadata" loop hidden></audio>
 
     <main class="invitation" id="invitation" tabindex="-1">
       <section class="welcome page-scene" aria-labelledby="coupleNames">
